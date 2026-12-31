@@ -1,0 +1,21 @@
+jwt:
+  secret: ${JWT_SECRET}
+data:
+  key: ${DATA_KEY}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/remit}
+    username: ${DB_USER:remit}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${KAFKA:localhost:9092}
+    consumer:
+      group-id: remit
+      auto-offset-reset: earliest
+# The simulated correspondent bank. Turn it off to plug in a real one.
+simulator:
+  enabled: ${SIMULATOR:true}
